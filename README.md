@@ -18,7 +18,7 @@ Mais do que guardar códigos aceitos, a proposta aqui é documentar a evolução
 
 ```text
 Prog_Comp_Questoes/
-├── Codeforces/   # 24 soluções de problemas de contests e treinos do Codeforces (C++)
+├── Codeforces/   # 26 soluções de problemas de contests e treinos do Codeforces (C++)
 ├── BeeCrowd/     # 13 soluções (11 problemas + versões refatoradas) do BeeCrowd (C e C++)
 └── README.md
 ```
@@ -31,7 +31,7 @@ Ao longo das questões presentes neste repositório, alguns padrões e ferrament
 
 ### 1. Ordenação como Pré-processamento (`std::sort`)
 Ordenar os dados de entrada é uma das ferramentas mais recorrentes nos problemas resolvidos. A ordenação simplifica drasticamente a lógica ao permitir:
-- **Encontrar extremos e medianas** diretamente (`Medium Number`, `The New Year Meeting Friends`, `1042 - Sort Simples`, `1180 - Menor e Posição`);
+- **Encontrar extremos, medianas e o menor elemento válido** diretamente (`Medium Number`, `The New Year Meeting Friends`, `Keys and Lockers`, `1042 - Sort Simples`, `1180 - Menor e Posição`);
 - **Comparar elementos adjacentes** para achar menor diferença, detectar duplicatas ou validar restrições de distância (`Honest Coach`, `Increasing`, `Remove Smallest`, `All Distinct`);
 - **Preparar o vetor** para estratégias gulosas e busca binária (`Dragons`, `BerSU Ball`, `1025 - Onde está o mármore`);
 - **Ordenação customizada** com comparador decrescente (`greater<int>()` em `Twins`) e ordenação de pares `pair<int, int>` (`Dragons`).
@@ -67,7 +67,8 @@ Aplicada em `1141 - Cultivando Strings` com uma abordagem inspirada em **LIS (*L
 - **Inversão de subsegmento:** comparar o vetor original com sua cópia ordenada para delimitar o único intervalo `[L, R]` fora de ordem e validar com `std::reverse` (`Sort the Array`).
 - **Análise de paridade:** contagem de duplicatas e ajuste quando a quantidade a remover é ímpar (`All Distinct`).
 - **Construção direta e simulação de intervalos:** resposta geométrica direta em $O(1)$ (`In Search of Convenience`) e expansão controlada de intervalo `[l, r]` (`Bobritto Bandito`).
-- **Aritmética de tempo:** conversão de horas/minutos para minutos totais com ajuste de 24h (`1440` min) para tratar virada de dia (`1074 - Tempo de Jogo com Minutos`).
+- **Mapeamento inverso (permutação inversa):** guardar a posição de cada valor em um vetor auxiliar (`aux[n - caixas[i]] = i`) para calcular distâncias acumuladas com `abs` em tempo linear $O(n)$, sem necessidade de ordenar (`Banana Boxes`).
+- **Aritmética modular e de tempo:** filtragem por resto de divisão (`% 3` em `Keys and Lockers`) e conversão de horas/minutos para minutos totais com ajuste de 24h (`1440` min) para tratar virada de dia (`1074 - Tempo de Jogo com Minutos`).
 
 ---
 
@@ -90,6 +91,7 @@ Aplicada em `1141 - Cultivando Strings` com uma abordagem inspirada em **LIS (*L
 | Questão | Arquivo | Principais Técnicas / Raciocínio |
 | :--- | :---: | :--- |
 | All Distinct | [C++](<./Codeforces/All Distinct.cpp>) | Ordenação, contagem de duplicatas, paridade |
+| Banana Boxes | [C++](<./Codeforces/Banana Boxes.cpp>) | Mapeamento inverso de índices em $O(n)$, distância acumulada (`abs`), `long long` |
 | BerSU Ball | [C++](<./Codeforces/BerSU Ball.cpp>) | Ordenação, Greedy, Dois Ponteiros |
 | Bobritto Bandito | [C++](<./Codeforces/Bobritto Bandito.cpp>) | Construtivos, simulação de intervalo |
 | Business Trip | [C++](<./Codeforces/Business Trip.cpp>) | Ordenação, Greedy, `accumulate` |
@@ -100,6 +102,7 @@ Aplicada em `1141 - Cultivando Strings` com uma abordagem inspirada em **LIS (*L
 | Honest Coach | [C++](<./Codeforces/Honest Coach.cpp>) | Ordenação, menor diferença entre adjacentes |
 | In Search of Convenience | [C++](<./Codeforces/In Search of Convenience.cpp>) | Matemática / Geometria construtiva em $O(1)$ |
 | Increasing | [C++](<./Codeforces/Increasing.cpp>) | Ordenação, verificação de estritamente crescente |
+| Keys and Lockers | [C++](<./Codeforces/Keys and Lockers.cpp>) | Ordenação, aritmética modular (`% 3`), busca do menor elemento válido |
 | Marathon | [C++](<./Codeforces/Marathon.cpp>) | Implementação, contagem condicional |
 | Medium Number | [C++](<./Codeforces/Medium Number.cpp>) | Ordenação, mediana de 3 elementos |
 | Moo Language School | [C++](<./Codeforces/Moo Language School.cpp>) | Strings, varredura por blocos de tamanho $k$ |
